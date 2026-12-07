@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 
-export const CATEGORIES = ['Training', 'Energie', 'Alltag'] as const;
+export const CATEGORIES = ['Training', 'Energie', 'Auto', 'Alltag'] as const;
 
 export async function getPosts() {
   return (await getCollection('artikel', ({ data }) => !data.draft)).sort(

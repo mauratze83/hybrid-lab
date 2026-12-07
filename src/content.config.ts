@@ -9,7 +9,7 @@ const artikel = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     // Themenfeld des Projekts (neue Werte auch in src/lib/categories.ts ergänzen)
-    category: z.enum(['Training', 'Energie', 'Alltag']),
+    category: z.enum(['Training', 'Energie', 'Auto', 'Alltag']),
     // Kurzname des Projekts für Startseite und Karten, z. B. „Düsseldorf 3:30“
     kurz: z.string(),
     // Womit das Projekt läuft, z. B. [KI, intervals.icu]

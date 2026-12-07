@@ -1,16 +1,16 @@
 ---
-title: "Mein Energie-Dashboard: PV, Speicher und Verbrauch auf einer Seite"
-description: "Ein eigenes Dashboard für PV-Anlage und Batteriespeicher, gebaut mit KI, läuft rund um die Uhr auf dem NAS. Was es zeigt, wie es läuft und wie du deins baust."
+title: "Mein Energie-Dashboard: PV, Speicher, Verbrauch und E-Auto auf einer Seite"
+description: "Eigenes Dashboard für PV, Speicher und E-Auto-Laden, gebaut mit KI, läuft rund um die Uhr auf dem NAS. Was es zeigt, wie es läuft und wie du deins baust."
 date: 2026-12-07
 category: Energie
 kurz: "Energie-Dashboard"
-stack: [KI, SENEC, Docker, Synology-NAS]
+stack: [KI, SENEC, BMW CarData, ntfy, Docker, Synology-NAS]
 bilder:
   - { src: /projekte/energie-dashboard/tagesverlauf.webp, w: 1600, h: 717, alt: "Energie-Dashboard, Tagesverlauf: Solarerzeugung und Hausverbrauch über einen Oktobertag, abends hoher Verbrauch", caption: "Tagesverlauf (25.10.2026): Solar gegen Hausverbrauch" }
   - { src: /projekte/energie-dashboard/30tage.webp, w: 1336, h: 704, alt: "Energie-Dashboard: erzeugte und verbrauchte Kilowattstunden der letzten 30 Tage als Balken", caption: "Letzte 30 Tage: Erzeugung und Verbrauch" }
   - { src: /projekte/energie-dashboard/heatmap.webp, w: 958, h: 704, alt: "Energie-Dashboard: Heatmap des Hausverbrauchs nach Wochentag und Stunde", caption: "Wann wird Strom verbraucht? Heatmap nach Wochentag und Uhrzeit" }
   - { src: /projekte/energie-dashboard/monate.webp, w: 1600, h: 796, alt: "Energie-Dashboard: alle Monate seit 2021 als Balken und Jahrestabelle mit Erzeugung, Verbrauch, Netzbezug, Autarkie und Ersparnis", caption: "Alle Monate seit Ende 2021, mit Jahresbilanz" }
-tags: [Photovoltaik, Batteriespeicher, Dashboard, Docker, NAS, evcc]
+tags: [Photovoltaik, Batteriespeicher, Dashboard, E-Auto, Laden, Docker, NAS, evcc]
 ---
 
 Auf Instagram sieht Energiewende so aus: Solardach im Abendlicht, glückliche Familie im Vordergrund. Bei mir sieht sie so aus: ein Docker-Container auf einem NAS, der stumpf Zahlen sammelt. Weniger Abendlicht, mehr Erkenntnis.
@@ -19,12 +19,34 @@ Bei uns läuft fast alles über Strom und über einen einzigen Zähler: Wärmepu
 
 ## Was das Dashboard zeigt
 
-- **PV-Erzeugung:** Wie viel die Anlage gerade und über den Tag liefert.
-- **Verbrauch:** Was das Haus gerade zieht.
-- **Akku:** Ladestand und ob der Speicher gerade lädt oder entlädt.
-- **Historie:** Die älteren Daten habe ich aus dem SENEC-Portal (mein-senec.de) importiert. So sehe ich nicht nur heute, sondern auch Vergleiche über Wochen und Monate.
+- **Jetzt:** Solar, Netz, Haus und Akku als Fluss-Grafik, alle 5 Sekunden direkt vom Speicher im Heimnetz gelesen.
+- **Heute:** Erzeugung, Verbrauch, Netzbezug, Einspeisung, Autarkie und die Ersparnis des Tages.
+- **Tagesverlauf, 30 Tage, alle Monate:** Solar gegen Hausverbrauch, dazu der Akku-Ladestand und eine Jahresbilanz seit Ende 2021. Die alten Daten habe ich aus dem SENEC-Portal (mein-senec.de) importiert, seitdem sammelt das Dashboard Minutenwerte selbst.
+- **Wann wird Strom verbraucht?** Eine Heatmap nach Wochentag und Uhrzeit. Daraus rechnet das Dashboard auch die Grundlast in der Nacht.
+- **Kosten:** Mit meinem aktuellen Tarif rechnet es aus, was der zugekaufte Strom kostet und was die Anlage spart.
+- **Anlagen-Check:** Liefert die PV-Anlage so viel, wie sie bei diesem Wetter sollte? Dafür holt sich das Dashboard Wetterdaten von Open-Meteo und vergleicht wetterbereinigt über die Jahre. Dazu kommen die Akku-Vollzyklen und eine Kontrolle, ob die Datenerfassung lückenlos läuft.
+- **Sicherung:** Jede Nacht eine Kopie der Datenbank, 14 Tage plus je eine pro Monat für ein Jahr.
 
-Als Nächstes sollen die **Netzstromkosten** dazukommen. Seit dem Tarifwechsel will ich auf einen Blick sehen, was mich der zugekaufte Strom kostet.
+## Push aufs Handy
+
+Ein Dashboard, das man aufmachen muss, macht man irgendwann nicht mehr auf. Deshalb schickt es mir über die App **ntfy** ein paar Nachrichten von selbst:
+
+- **morgens** die Solarprognose für den Tag, mit Zeitfenstern, in denen genug Überschuss für Großverbraucher da ist,
+- **abends** die Tagesbilanz mit Netzkosten,
+- **tagsüber** den Hinweis, wenn der Akku voll ist und Strom ins Netz geht,
+- **bei Störungen**, wenn der Speicher nicht erreichbar ist, und eine Entwarnung danach,
+- **früh morgens**, wenn die Grundlast in der Nacht ungewöhnlich hoch war.
+
+## Auto laden zu Hause
+
+Das E-Auto hängt am selben Zähler wie alles andere im Haus. Also soll das Dashboard auch zeigen, was das Laden kostet. Dafür hat es einen eigenen Bereich:
+
+1. **Ladung erkennen:** Springt der Hausverbrauch um mindestens 5,5 kW und bleibt mindestens 20 Minuten oben, merkt sich das Dashboard eine Ladung.
+2. **Genau nachfragen:** Nach dem Ladeende fragt es die Ladung über die offizielle Schnittstelle **BMW CarData** ab: Start und Ende, Akkustand vorher und nachher, geladene kWh, Kilometerstand und Ort. Meldet BMW noch nichts, versucht es es später noch einmal, und einmal am Tag gleicht es alles ab.
+3. **Nur zu Hause zählen:** Angezeigt und abgerechnet werden nur Ladungen an der Wallbox zu Hause. Ladungen unterwegs zählen nur für Kilometer und Verbrauch mit.
+4. **Auswerten:** Pro Ladung und pro Monat zeigt das Dashboard die Kosten zum aktuellen Strompreis, wie viel davon aus Sonne und Akku kam statt aus dem Netz, den Verbrauch pro 100 km und die Kosten pro 100 km.
+
+Die Grenze: BMW CarData erlaubt nur 50 Abfragen pro Tag und Konto. Deshalb fragt das Dashboard nicht ständig, sondern nur nach einer erkannten Ladung. Mit derselben Schnittstelle läuft auch mein [BMW-Wächter](/artikel/bmw-waechter-push-alarm-cardata), der mir Bescheid gibt, wenn das Auto offen steht.
 
 ## Wie es läuft
 
@@ -36,7 +58,9 @@ Von unterwegs komme ich über das **WireGuard-VPN meiner FRITZ!Box** auf das Das
 
 ## Der nächste Versuch: PV-Überschuss ins Auto
 
-Mittags produziert die Anlage oft mehr, als das Haus braucht. Diesen Überschuss soll künftig das E-Auto bekommen statt das Netz. Dafür setze ich auf **[evcc](https://evcc.io)**, eine Open-Source-Software fürs Überschussladen. Sie läuft ebenfalls auf dem NAS und soll meine Wallbox (ABL eMH1) und den BMW iX3 steuern. Für manche Geräte setzt evcc ein Sponsoring voraus. Das ist für mich in Ordnung, Open Source muss auch jemand bezahlen.
+Wissen, was das Laden kostet, ist das eine. Das andere: Mittags produziert die Anlage oft mehr, als das Haus braucht, und dieser Überschuss soll ins Auto statt ins Netz. Dafür setze ich auf **[evcc](https://evcc.io)**, eine Open-Source-Software fürs Überschussladen. Sie läuft schon auf dem NAS.
+
+Was noch fehlt, ist die Verbindung zur Wallbox. Meine ABL eMH1 spricht RS485, also kommt ein kleiner Adapter dazwischen, der das ins WLAN bringt. Den Anschluss in der Wallbox macht ein Elektriker. Für die ABL-Vorlage setzt evcc ein Sponsoring voraus. Das ist für mich in Ordnung, Open Source muss auch jemand bezahlen.
 
 Wie das im Alltag klappt, kommt in einem eigenen Protokoll, sobald es läuft.
 
