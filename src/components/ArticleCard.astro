@@ -25,7 +25,7 @@ const nr = no !== undefined ? String(no).padStart(2, '0') : undefined;
       <time datetime={date.toISOString()}>{fmt.format(date)}</time>
     </div>
     <div class="mono card-kurz">{kurz}</div>
-    <h3><a class="card-link" href={`/artikel/${slug}`}>{title}</a></h3>
+    <h3><a class="card-link" href={`/artikel/${slug}/`}>{title}</a></h3>
     <p>{description}</p>
     {stack.length > 0 && <ul class="stack" aria-label="Läuft mit">{stack.map((s) => <li>{s}</li>)}</ul>}
     <span class="card-cta" aria-hidden="true">{featured ? 'Zum Projekt' : 'Lesen'} <span class="arrow">→</span></span>

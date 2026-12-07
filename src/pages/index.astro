@@ -8,8 +8,29 @@ const posts = await getPosts();
 const total = posts.length;
 const [featured, ...rest] = posts;
 const fields = new Set(posts.map((p) => p.data.category)).size;
+const SITE_URL = 'https://hybrid-lab.org';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: 'Hybrid Lab',
+    description: 'Kleine Projekte mit KI: Marathon-Coach, Trainings- und Energie-Dashboard – wie sie funktionieren und wie du sie nachbaust.',
+    inLanguage: 'de-DE',
+    publisher: { '@id': `${SITE_URL}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: 'Manuel Maurer',
+    url: `${SITE_URL}/ueber/`,
+    sameAs: [INSTAGRAM_URL, SPEICHERKLAR_URL],
+  },
+];
 ---
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="lab-hero" slot="hero">
     <div class="wrap lab-hero-grid">
       <div>
@@ -32,7 +53,7 @@ const fields = new Set(posts.map((p) => p.data.category)).size;
           <ol class="lab-list">
             {posts.map((p, i) => (
               <li>
-                <a href={`/artikel/${p.id}`}>
+                <a href={`/artikel/${p.id}/`}>
                   <span class="mono lab-no">{String(total - i).padStart(2, '0')}</span>
                   <span class="lab-name">{p.data.kurz}</span>
                   <span class="mono lab-cat">{p.data.category}</span>
@@ -84,7 +105,7 @@ const fields = new Set(posts.map((p) => p.data.category)).size;
         <p class="next-title">Manuel, Vollzeitjob, Familie, Marathon im April, IRONMAN 70.3 im August. Und zu viele Ideen für die KI.</p>
       </div>
       <div class="next-actions">
-        <a class="btn-lime press" href="/ueber">Über mich <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-lime press" href="/ueber/">Über mich <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn-ghost press" href={INSTAGRAM_URL} target="_blank" rel="noopener me">@{INSTAGRAM}</a>
       </div>
     </aside>

@@ -10,20 +10,45 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.data.title,
-  description: post.data.description,
-  datePublished: post.data.date.toISOString(),
-  dateModified: (post.data.updated ?? post.data.date).toISOString(),
-  inLanguage: 'de-DE',
-  image: `https://hybrid-lab.org/og/${post.id}.png`,
-  author: { '@type': 'Person', name: 'Manuel Maurer', url: 'https://hybrid-lab.org/ueber' },
-  publisher: { '@type': 'Organization', name: 'Hybrid Lab', url: 'https://hybrid-lab.org' },
+const SITE_URL = 'https://hybrid-lab.org';
+const url = `${SITE_URL}/artikel/${post.id}/`;
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#person`,
+  name: 'Manuel Maurer',
+  url: `${SITE_URL}/ueber/`,
 };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#artikel`,
+    mainEntityOfPage: url,
+    url,
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
+    inLanguage: 'de-DE',
+    image: [`${SITE_URL}/og/${post.id}.png`, ...post.data.bilder.map((b) => SITE_URL + b.src)],
+    keywords: post.data.tags.join(', '),
+    articleSection: post.data.category,
+    author: person,
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Hybrid Lab', url: `${SITE_URL}/`, logo: `${SITE_URL}/icon-512.png` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Hybrid Lab', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projekte', item: `${SITE_URL}/artikel/` },
+      { '@type': 'ListItem', position: 3, name: post.data.kurz, item: url },
+    ],
+  },
+];
 ---
-<Base title={post.data.title} description={post.data.description} type="article" image={`/og/${post.id}.png`}>
+<Base title={post.data.title} seoTitle={post.data.seoTitle} description={post.data.description} type="article" image={`/og/${post.id}.png`} jsonLd={jsonLd}>
   <article class="article">
     <div class="meta">
       <span class="tag">{post.data.category}</span>
@@ -67,10 +92,9 @@ const jsonLd = {
         <span class="eyebrow">Weiter im Labor</span>
         <p class="next-title">Noch mehr kleine Projekte, alle mit KI gebaut.</p>
       </div>
-      <a class="btn-lime press" href="/artikel">Alle Projekte <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn-lime press" href="/artikel/">Alle Projekte <span class="arrow" aria-hidden="true">→</span></a>
     </aside>
   </article>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script>
     document.querySelectorAll('[data-carousel]').forEach((root) => {
       const track = root.querySelector('.c-track');

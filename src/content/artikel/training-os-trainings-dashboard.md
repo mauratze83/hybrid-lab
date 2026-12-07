@@ -1,5 +1,6 @@
 ---
 title: "Training OS: Mein Trainings-Dashboard aktualisiert sich jeden Morgen selbst"
+seoTitle: "Strava-Dashboard mit KI: aktualisiert sich jeden Morgen"
 description: "Strava-Daten, Erholungswerte und Trainingswochen auf einer Seite – gebaut mit KI, automatisch jeden Morgen neu. So funktioniert es und so baust du deins."
 date: 2026-12-06
 category: Training
@@ -35,7 +36,7 @@ Seit November läuft die Aktualisierung um 9 Uhr. Dann ist alles da. Wenn du so 
 3. **Eine geplante Aufgabe** startet jeden Morgen, holt die neuen Daten und veröffentlicht das Dashboard neu.
 4. **Ich öffne den Link.** Fertig.
 
-Für den Marathon habe ich zusätzlich einen eigenen Coach gebaut: [„Düsseldorf 3:30“](/artikel/duesseldorf-3-30-lauf-coach-mit-claude). Der kümmert sich um den Plan, Training OS um den Überblick.
+Für den Marathon habe ich zusätzlich einen eigenen Coach gebaut: [„Düsseldorf 3:30“](/artikel/duesseldorf-3-30-lauf-coach-mit-claude/). Der kümmert sich um den Plan, Training OS um den Überblick.
 
 ## So baust du dir dein eigenes Dashboard
 

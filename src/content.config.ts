@@ -5,6 +5,8 @@ const artikel = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/artikel' }),
   schema: z.object({
     title: z.string(),
+    // optional: kürzerer, suchfreundlicher Titel nur für <title> (Suchergebnis), max. 60 Zeichen
+    seoTitle: z.string().max(60).optional(),
     description: z.string().max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

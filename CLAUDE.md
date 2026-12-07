@@ -17,12 +17,21 @@ Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit KI baut (Training,
 ## Neues Projekt-Artikel anlegen
 - Datei `src/content/artikel/<slug>.md` (Slug = URL, kleingeschrieben, Bindestriche, keine Umlaute).
 - Frontmatter (Schema in `src/content.config.ts`): `title`, `description` (≤170 Zeichen, SEO), `date`, `category` (Training | Energie | Auto | Alltag),
-  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [KI, intervals.icu]), `tags`, optional `bilder` und `draft: true`.
+  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [KI, intervals.icu]), `tags`, optional `bilder`, `updated` und `draft: true`.
+- `seoTitle` (max. 60 Zeichen) setzen: Titel nur fürs Suchergebnis, so formuliert, wie jemand sucht (z. B. „SENEC-Dashboard selbst bauen: PV, Speicher & E-Auto“). `title` bleibt die H1 im gewohnten Ton. `description` ideal 120–160 Zeichen.
+- Bei inhaltlichen Nachträgen `updated` setzen (landet als `dateModified` im JSON-LD und als `lastmod` in der Sitemap).
 - Bildergalerie: Screenshots als WebP (max. 1600 px breit) unter `public/projekte/<projekt>/`, im Frontmatter `bilder: [{ src, w, h, alt, caption }]`. Das erste Bild ist groß in der Galerie und Vorschaubild der Karte. Persönliche Daten in Screenshots sind für Manuel ok.
 - Struktur: kurzer Einstieg im Ton, „Was es kann“, „Wie das zusammenhängt“, Anleitung zum Nachbauen (gern mit Prompt), „Grenzen“, Fazit.
 - Nichts erfinden: nur Funktionen, Erlebnisse und Zahlen, die Manuel selbst genannt hat. Keine Gesundheitsdaten-Werte veröffentlichen, Wohnort höchstens „Niederrhein“.
 - Keine Affiliate-Links, keine Cookies, keine Tracker, keine externen Skripte.
 - Berufliches bleibt draußen: das Chatbot-Dashboard und andere Projekte aus Manuels Job nie erwähnen, auch nicht als Beispiel. Beruf höchstens als „Vollzeitjob“.
+
+## SEO-Technik
+- `trailingSlash: 'always'`: interne Links immer mit Schrägstrich am Ende schreiben (`/artikel/<slug>/`, `/ueber/`), sonst kostet jeder Klick eine Weiterleitung.
+- Artikel untereinander verlinken, wo es passt; Linktext beschreibt das Ziel.
+- Gelöschte oder umbenannte Seiten nie einfach 404 laufen lassen: in `astro.config.mjs` unter `redirects` auf die passendste Seite umleiten.
+- Strukturierte Daten: Startseite `WebSite` + `Person`, Artikel `BlogPosting` + `BreadcrumbList` (in `src/pages/artikel/[slug].astro`), über die `jsonLd`-Prop von `Base.astro`.
+- Google Search Console: Bestätigungsdatei `public/google0311dde226bca7e6.html` nie löschen.
 
 ## Prüfen & veröffentlichen
 `npm run build` muss fehlerfrei durchlaufen; Push auf `main` deployt automatisch.

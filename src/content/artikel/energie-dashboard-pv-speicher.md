@@ -1,5 +1,6 @@
 ---
 title: "Mein Energie-Dashboard: PV, Speicher, Verbrauch und E-Auto auf einer Seite"
+seoTitle: "SENEC-Dashboard selbst bauen: PV, Speicher & E-Auto"
 description: "Eigenes Dashboard für PV, Speicher und E-Auto-Laden, gebaut mit KI, läuft rund um die Uhr auf dem NAS. Was es zeigt, wie es läuft und wie du deins baust."
 date: 2026-12-07
 category: Energie
@@ -46,7 +47,7 @@ Das E-Auto hängt am selben Zähler wie alles andere im Haus. Also soll das Dash
 3. **Nur zu Hause zählen:** Angezeigt und abgerechnet werden nur Ladungen an der Wallbox zu Hause. Ladungen unterwegs zählen nur für Kilometer und Verbrauch mit.
 4. **Auswerten:** Pro Ladung und pro Monat zeigt das Dashboard die Kosten zum aktuellen Strompreis, wie viel davon aus Sonne und Akku kam statt aus dem Netz, den Verbrauch pro 100 km und die Kosten pro 100 km.
 
-Die Grenze: BMW CarData erlaubt nur 50 Abfragen pro Tag und Konto. Deshalb fragt das Dashboard nicht ständig, sondern nur nach einer erkannten Ladung. Mit derselben Schnittstelle läuft auch mein [BMW-Wächter](/artikel/bmw-waechter-push-alarm-cardata), der mir Bescheid gibt, wenn das Auto offen steht.
+Die Grenze: BMW CarData erlaubt nur 50 Abfragen pro Tag und Konto. Deshalb fragt das Dashboard nicht ständig, sondern nur nach einer erkannten Ladung. Mit derselben Schnittstelle läuft auch mein [BMW-Wächter](/artikel/bmw-waechter-push-alarm-cardata/), der mir Bescheid gibt, wenn das Auto offen steht.
 
 ## Wie es läuft
 
@@ -105,4 +106,4 @@ Mach das Dashboard nicht über eine Portfreigabe öffentlich erreichbar. Nutze s
 
 ## Fazit
 
-Ein eigenes Energie-Dashboard ist kein Hexenwerk mehr: Datenquelle klären, Historie sichern, von der KI bauen lassen, auf dem NAS laufen lassen. Und wenn du noch vor der Entscheidung stehst, ob überhaupt ein Speicher ins Haus soll: Dafür habe ich [Speicherklar](https://speicherklar.de) gebaut, einen Rechner, der genau diese Frage beantwortet, bevor du kaufst.
+Ein eigenes Energie-Dashboard ist kein Hexenwerk mehr: Datenquelle klären, Historie sichern, von der KI bauen lassen, auf dem NAS laufen lassen. Und wenn du noch vor der Entscheidung stehst, ob überhaupt ein Speicher ins Haus soll: Dafür habe ich Speicherklar gebaut, einen [Rechner für PV-Batteriespeicher](https://speicherklar.de), der genau diese Frage beantwortet, bevor du kaufst.

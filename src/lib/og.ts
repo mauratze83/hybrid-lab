@@ -1,4 +1,4 @@
-// Erzeugt Vorschaubilder (1200×630) für Link-Vorschauen (WhatsApp, Pinterest, Slack, Facebook …)
+// Erzeugt Vorschaubilder (1200×630) für Link-Vorschauen (WhatsApp, Slack, Facebook, LinkedIn …)
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';

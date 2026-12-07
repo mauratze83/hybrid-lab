@@ -1,5 +1,6 @@
 ---
 title: "„Düsseldorf 3:30“: Mein Marathon-Coach ist eine selbstgebaute App"
+seoTitle: "Marathon-Trainingsplan als eigene App, mit KI gebaut"
 description: "Kein Coach mit motivierenden Sprachnachrichten, sondern eine App, die gnadenlos Soll und Ist vergleicht. So funktioniert sie – und so baust du deine."
 date: 2026-11-05
 category: Training
@@ -135,4 +136,4 @@ Der Plan folgt bewährten Trainingsprinzipien, ersetzt aber keinen Trainer und k
 
 ## Fazit
 
-Der Vorteil eines selbstgebauten Coaches ist nicht, dass die Trainingslehre neu wäre. Er passt sich an dein Leben an statt umgekehrt. Wenn du es ausprobierst: Schreib mir gern, wie dein Coach aussieht.
+Der Vorteil eines selbstgebauten Coaches ist nicht, dass die Trainingslehre neu wäre. Er passt sich an dein Leben an statt umgekehrt. Den Überblick über alle Einheiten, Erholung und Form liefert bei mir übrigens ein zweites Projekt: [Training OS](/artikel/training-os-trainings-dashboard/), das die Woche aus diesem Coach mit Soll und Ist übernimmt. Wenn du es ausprobierst: Schreib mir gern, wie dein Coach aussieht.

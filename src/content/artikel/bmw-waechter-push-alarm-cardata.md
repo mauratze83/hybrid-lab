@@ -1,5 +1,6 @@
 ---
 title: "BMW-Wächter: Mein Auto meldet sich, wenn es offen steht"
+seoTitle: "BMW CarData: Push-Alarm, wenn das Auto offen steht"
 description: "Push aufs Handy, wenn der BMW unverriegelt ist, ein Fenster offen steht oder ein Reifen Luft verliert – mit BMW CarData, Docker und KI gebaut. So baust du deinen."
 date: 2026-12-07
 category: Auto
@@ -40,7 +41,7 @@ Der letzte Punkt ist kein Luxus. BMW erlaubt nur **eine** Stream-Verbindung pro 
 - **Nur lesen.** Fernbefehle wie Vorklimatisieren oder Laden starten gehen nicht.
 - **Daten kommen, wenn das Auto sendet.** Eine Abfrage auf Knopfdruck gibt es im Stream nicht.
 - **Die Verriegelung kommt laut BMW nur sporadisch.** Türen und Fenster sind zuverlässiger, deshalb wertet der Wächter sie einzeln aus.
-- **50 Abfragen pro Tag** über die normale Schnittstelle. Der Wächter nutzt nur den Stream und verbraucht davon nichts. Das ist wichtig, weil mein [Energie-Dashboard](/artikel/energie-dashboard-pv-speicher) diese Abfragen für die Auswertung der Ladungen braucht.
+- **50 Abfragen pro Tag** über die normale Schnittstelle. Der Wächter nutzt nur den Stream und verbraucht davon nichts. Das ist wichtig, weil mein [Energie-Dashboard](/artikel/energie-dashboard-pv-speicher/) diese Abfragen für die Auswertung der Ladungen braucht.
 - **Login per Code.** Einmal im Browser bestätigen, danach erneuert der Wächter seine Zugangsdaten selbst, solange er läuft.
 
 ## Was beim Aufbau schiefging
@@ -133,4 +134,4 @@ Kein SSH auf dem NAS? Bei Synology geht das auch über den Aufgabenplaner mit ei
 
 ## Fazit
 
-Der Wächter macht genau eine Sache und meldet sich nur, wenn es nötig ist. Und weil die Daten jetzt sowieso im Heimnetz liegen, ist er nebenbei die Grundlage für den nächsten Schritt: [PV-Überschuss ins Auto](/artikel/energie-dashboard-pv-speicher).
+Der Wächter macht genau eine Sache und meldet sich nur, wenn es nötig ist. Und weil die Daten jetzt sowieso im Heimnetz liegen, ist er nebenbei die Grundlage für den nächsten Schritt: [PV-Überschuss ins Auto](/artikel/energie-dashboard-pv-speicher/).
