@@ -21,6 +21,7 @@ Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit KI baut (Training,
 - Struktur: kurzer Einstieg im Ton, „Was es kann“, „Wie das zusammenhängt“, Anleitung zum Nachbauen (gern mit Prompt), „Grenzen“, Fazit.
 - Nichts erfinden: nur Funktionen, Erlebnisse und Zahlen, die Manuel selbst genannt hat. Keine Gesundheitsdaten-Werte veröffentlichen, Wohnort höchstens „Niederrhein“.
 - Keine Affiliate-Links, keine Cookies, keine Tracker, keine externen Skripte.
+- Berufliches bleibt draußen: das Chatbot-Dashboard und andere Projekte aus Manuels Job nie erwähnen, auch nicht als Beispiel. Beruf höchstens als „Vollzeitjob“.
 
 ## Prüfen & veröffentlichen
 `npm run build` muss fehlerfrei durchlaufen; Push auf `main` deployt automatisch.
