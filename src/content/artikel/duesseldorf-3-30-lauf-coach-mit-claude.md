@@ -2,7 +2,9 @@
 title: "„Düsseldorf 3:30“: Mein Marathon-Coach ist eine selbstgebaute App"
 description: "Kein Coach mit motivierenden Sprachnachrichten, sondern eine App, die gnadenlos Soll und Ist vergleicht. So funktioniert sie – und so baust du deine."
 date: 2026-11-05
-category: Laufen
+category: Training
+kurz: "Düsseldorf 3:30"
+stack: [Claude, intervals.icu, Amazfit/Zepp]
 tags: [Marathon, Trainingsplan, KI, intervals.icu, Claude]
 ---
 

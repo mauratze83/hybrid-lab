@@ -1,15 +1,16 @@
 ---
-import { catUrl } from '../lib/categories';
 interface Props {
   slug: string;
   title: string;
+  kurz: string;
   description: string;
   category: string;
   date: Date;
+  stack?: string[];
   featured?: boolean;
-  no?: number; // Protokollnummer (fortlaufend, ältester Artikel = 1)
+  no?: number; // Protokollnummer (fortlaufend, ältestes Projekt = 1)
 }
-const { slug, title, description, category, date, featured = false, no } = Astro.props;
+const { slug, title, kurz, description, category, date, stack = [], featured = false, no } = Astro.props;
 const fmt = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
 const nr = no !== undefined ? String(no).padStart(2, '0') : undefined;
 ---
@@ -17,12 +18,14 @@ const nr = no !== undefined ? String(no).padStart(2, '0') : undefined;
   {featured && nr && <div class="feat-no" aria-hidden="true">{nr}</div>}
   <div class="card-body">
     <div class="meta">
-      <a class="tag" href={catUrl(category)}>{category}</a>
-      {nr && <span class="mono card-no">Protokoll {nr}</span>}
+      <span class="tag">{category}</span>
+      {nr && <span class="mono card-no">Projekt {nr}</span>}
       <time datetime={date.toISOString()}>{fmt.format(date)}</time>
     </div>
+    <div class="mono card-kurz">{kurz}</div>
     <h3><a class="card-link" href={`/artikel/${slug}`}>{title}</a></h3>
     <p>{description}</p>
-    <span class="card-cta" aria-hidden="true">{featured ? 'Weiterlesen' : 'Lesen'} <span class="arrow">→</span></span>
+    {stack.length > 0 && <ul class="stack" aria-label="Läuft mit">{stack.map((s) => <li>{s}</li>)}</ul>}
+    <span class="card-cta" aria-hidden="true">{featured ? 'Zum Projekt' : 'Lesen'} <span class="arrow">→</span></span>
   </div>
 </article>

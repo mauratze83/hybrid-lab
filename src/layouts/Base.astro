@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import { getActiveCategories } from '../lib/categories';
-import { INSTAGRAM, INSTAGRAM_URL } from '../../site.config.mjs';
+import { INSTAGRAM, INSTAGRAM_URL, SPEICHERKLAR_URL } from '../../site.config.mjs';
 import InstaIcon from '../components/InstaIcon.astro';
 
 interface Props {
@@ -12,14 +11,14 @@ interface Props {
 }
 
 const SITE = 'Hybrid Lab';
-const { title, description = 'Laufen, Rad, Schwimmen – ehrliche Trainingserfahrungen und Ausrüstung ohne Hochglanzfilter, auf dem Weg zum Marathon und Triathlon.', type = 'website', image = '/og/default.png' } = Astro.props;
+const { title, description = 'Hybrid Lab: meine kleinen Projekte mit Claude – Marathon-Coach, Trainings- und Energie-Dashboard. Wie sie funktionieren und wie du sie nachbaust.', type = 'website', image = '/og/default.png' } = Astro.props;
 const ogUrl = new URL(image, Astro.site);
-const fullTitle = title ? `${title} · ${SITE}` : `${SITE} – Marathon und Triathlon ohne Hochglanzfilter`;
+const fullTitle = title ? `${title} · ${SITE}` : `${SITE} – Kleine Projekte mit Claude, ungefiltert`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
-  ...(await getActiveCategories()).map((c) => ({ href: c.url, label: c.name })),
-  { href: '/ueber', label: 'Über' },
+  { href: '/artikel', label: 'Projekte' },
+  { href: '/ueber', label: 'Über mich' },
 ];
 ---
 <!doctype html>
@@ -52,7 +51,6 @@ const nav = [
     <meta name="twitter:image" content={ogUrl} />
     <meta name="theme-color" content="#14181f" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="p:domain_verify" content="57b6170fc6cbe0bd14e4e8dd014e5cf2" />
   </head>
   <body>
     <header class="site-header">
@@ -63,7 +61,7 @@ const nav = [
             <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-        <a class="social" href={INSTAGRAM_URL} target="_blank" rel="noopener me" aria-label={`Hybrid Lab auf Instagram (@${INSTAGRAM})`} title={`@${INSTAGRAM} auf Instagram`}><InstaIcon size={20} /></a>
+        <a class="social" href={INSTAGRAM_URL} target="_blank" rel="noopener me" aria-label={`Manuel auf Instagram (@${INSTAGRAM})`} title={`@${INSTAGRAM} auf Instagram`}><InstaIcon size={20} /></a>
       </div>
     </header>
 
@@ -75,9 +73,10 @@ const nav = [
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>© {new Date().getFullYear()} Hybrid Lab. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Mit * markierte Links sind Affiliate-Links.</p>
+        <p>© {new Date().getFullYear()} Hybrid Lab · Manuel Maurer. Kleine Projekte, mit Claude gebaut. Keine Cookies, kein Tracking, keine Werbung.</p>
         <div>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener me">Instagram</a>
+          <a href={SPEICHERKLAR_URL}>Speicherklar</a>
           <a href="/impressum">Impressum</a>
           <a href="/datenschutz">Datenschutz</a>
         </div>

@@ -1,9 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { catUrl } from '../../lib/categories';
-import InstaBox from '../../components/InstaBox.astro';
-import { INSTAGRAM_URL } from '../../../site.config.mjs';
 
 export async function getStaticPaths() {
   const posts = await getCollection('artikel', ({ data }) => !data.draft);
@@ -22,23 +19,31 @@ const jsonLd = {
   dateModified: (post.data.updated ?? post.data.date).toISOString(),
   inLanguage: 'de-DE',
   image: `https://hybrid-lab.org/og/${post.id}.png`,
-  publisher: { '@type': 'Organization', name: 'Hybrid Lab', url: 'https://hybrid-lab.org', sameAs: [INSTAGRAM_URL] },
+  author: { '@type': 'Person', name: 'Manuel Maurer', url: 'https://hybrid-lab.org/ueber' },
+  publisher: { '@type': 'Organization', name: 'Hybrid Lab', url: 'https://hybrid-lab.org' },
 };
 ---
 <Base title={post.data.title} description={post.data.description} type="article" image={`/og/${post.id}.png`}>
   <article class="article">
     <div class="meta">
-      <a class="tag" href={catUrl(post.data.category)}>{post.data.category}</a>
+      <span class="tag">{post.data.category}</span>
+      <span class="mono card-no">{post.data.kurz}</span>
       <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
       {post.data.updated && <span>· aktualisiert {fmt.format(post.data.updated)}</span>}
     </div>
     <h1>{post.data.title}</h1>
     <p class="lead">{post.data.description}</p>
-    {post.data.affiliate && (
-      <p class="disclosure">Dieser Artikel enthält Affiliate-Links (mit * markiert). Kaufst du darüber, bekomme ich eine kleine Provision – für dich ändert sich der Preis nicht.</p>
+    {post.data.stack.length > 0 && (
+      <p class="stack-line"><span class="mono">Läuft mit</span> {post.data.stack.join(' · ')}</p>
     )}
     <div class="prose"><Content /></div>
-    <InstaBox />
+    <aside class="next-box">
+      <div>
+        <span class="eyebrow">Weiter im Labor</span>
+        <p class="next-title">Noch mehr kleine Projekte, alle mit Claude gebaut.</p>
+      </div>
+      <a class="btn-lime press" href="/artikel">Alle Projekte <span class="arrow" aria-hidden="true">→</span></a>
+    </aside>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>

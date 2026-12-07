@@ -1,28 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { getPosts, getActiveCategories } from '../../lib/categories';
+import { getPosts } from '../../lib/categories';
 
 const posts = await getPosts();
-const cats = await getActiveCategories();
+const total = posts.length;
 ---
-<Base title="Alle Artikel" description="Alle Artikel von Hybrid Lab zu Laufen, Rad, Schwimmen, Triathlon, Ausrüstung und Ernährung.">
+<Base title="Projekte" description="Alle Projekte von Hybrid Lab: Werkzeuge für Training, Haus und Energie, gebaut mit Claude – jeweils mit Anleitung zum Nachbauen.">
   <section class="hero hero-sm">
-    <div class="eyebrow">Archiv</div>
-    <h1>Alle Artikel</h1>
-    <p>Alles, was ich bisher ausprobiert habe – inklusive der Teile, die auf Instagram rausgeschnitten würden.</p>
+    <div class="eyebrow">Laborbuch</div>
+    <h1>Alle Projekte</h1>
+    <p>Alles, was ich mir bisher mit Claude gebaut habe. Inklusive der Stellen, an denen es nicht auf Anhieb geklappt hat.</p>
   </section>
-  {cats.map((c) => (
-    <section>
-      <div class="section-head">
-        <h2 class="section-title">{c.name}</h2>
-        <a class="more" href={c.url}>Zur Kategorie →</a>
-      </div>
-      <div class="grid">
-        {posts.filter((p) => p.data.category === c.name).map((p) => (
-          <ArticleCard slug={p.id} title={p.data.title} description={p.data.description} category={p.data.category} date={p.data.date} />
-        ))}
-      </div>
-    </section>
-  ))}
+  <div class="grid grid-2">
+    {posts.map((p, i) => (
+      <ArticleCard no={total - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} />
+    ))}
+  </div>
 </Base>

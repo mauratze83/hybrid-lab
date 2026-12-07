@@ -1,90 +1,92 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import FilterCheck from '../components/FilterCheck.astro';
-import RoadTo703 from '../components/RoadTo703.astro';
-import InstaBox from '../components/InstaBox.astro';
-import { getPosts, getActiveCategories } from '../lib/categories';
-import { GEAR } from '../lib/road';
-import { INSTAGRAM, INSTAGRAM_URL } from '../../site.config.mjs';
+import { getPosts } from '../lib/categories';
+import { INSTAGRAM, INSTAGRAM_URL, SPEICHERKLAR_URL } from '../../site.config.mjs';
 
 const posts = await getPosts();
 const total = posts.length;
-const latest = posts.slice(0, 5);
-const [featured, ...rest] = latest;
-const cats = await getActiveCategories();
-const sports = cats.filter((c) => ['Laufen', 'Rad', 'Schwimmen'].includes(c.name)).length;
+const [featured, ...rest] = posts;
+const fields = new Set(posts.map((p) => p.data.category)).size;
 ---
 <Base>
   <section class="lab-hero" slot="hero">
     <div class="wrap lab-hero-grid">
       <div>
-        <div class="mono lab-eyebrow in" style="--i:0">Laborprotokoll · Marathon · Triathlon · ohne Filter</div>
-        <h1 class="lab-h1 in" style="--i:1">Training für Leute, die <span class="hl">mehr als eine<svg class="ekg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22H150L178 3L216 37L242 22H396" /></svg></span> Sportart lieben. Ungefiltert.</h1>
-        <p class="lab-lead in" style="--i:2">Hybrid Lab ist mein Trainingslabor auf dem Weg vom Halbmarathon über den Marathon bis zum IRONMAN 70.3. Ohne Sonnenaufgang-Eisbad und Sixpack-Filter: was funktioniert, was nicht – und welche Ausrüstung sich wirklich lohnt.</p>
+        <div class="mono lab-eyebrow in" style="--i:0">Laborprotokoll · Projekte mit Claude · ohne Filter</div>
+        <h1 class="lab-h1 in" style="--i:1">Kleine Projekte, <span class="hl">mit Claude<svg class="ekg" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22H150L178 3L216 37L242 22H396" /></svg></span> gebaut. Ungefiltert.</h1>
+        <p class="lab-lead in" style="--i:2">Hybrid Lab ist mein Labor für Werkzeuge, die ich mir mit der KI Claude für meinen Alltag baue: für Training, Haus und Energie. Hier steht, wie sie funktionieren, wo es gehakt hat und wie du sie nachbaust.</p>
         <div class="cta-row in" style="--i:3">
-          <a class="btn-lime press" href="/artikel">Alle {total} Protokolle lesen <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn-ghost press" href={INSTAGRAM_URL} target="_blank" rel="noopener me">@{INSTAGRAM} folgen</a>
+          <a class="btn-lime press" href="#projekte">Zu den Projekten <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn-ghost press" href={SPEICHERKLAR_URL}>Speicherklar ansehen</a>
         </div>
         <dl class="stats in" style="--i:4">
-          <div><dt class="mono">Artikel</dt><dd>{total}</dd></div>
-          <div><dt class="mono">Sportarten</dt><dd>{sports} + Kraft</dd></div>
+          <div><dt class="mono">Projekte</dt><dd>{total}</dd></div>
+          <div><dt class="mono">Themen</dt><dd>{fields}</dd></div>
           <div><dt class="mono">Filter</dt><dd>0</dd></div>
         </dl>
       </div>
-      <div class="in" style="--i:3"><FilterCheck /></div>
+      <div class="in" style="--i:3">
+        <div class="check lab-index">
+          <div class="check-top mono"><span class="check-label">Im Labor</span><span>{total} Versuche</span></div>
+          <ol class="lab-list">
+            {posts.map((p, i) => (
+              <li>
+                <a href={`/artikel/${p.id}`}>
+                  <span class="mono lab-no">{String(total - i).padStart(2, '0')}</span>
+                  <span class="lab-name">{p.data.kurz}</span>
+                  <span class="mono lab-cat">{p.data.category}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <svg class="lab-pulse" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22H150L178 3L216 37L242 22H400" /></svg>
+        </div>
+      </div>
     </div>
   </section>
 
-  <RoadTo703 />
-
   <section class="sec">
+    <div class="sk">
+      <div class="sk-text">
+        <div class="mono kicker sk-kicker">Aus dem Labor ausgezogen</div>
+        <h2 class="sec-h">Speicherklar</h2>
+        <p>Mein bisher größtes Projekt hat eine eigene Website bekommen: <strong>Speicherklar</strong> rechnet aus, ob sich ein Batteriespeicher für deine PV-Anlage lohnt und wie groß er sein sollte. Gedacht für alle, die eine PV-Anlage planen und vor der Frage „mit oder ohne Speicher?“ stehen.</p>
+        <p>Der Rechner ist kostenlos. Wer schon ein Angebot vom Installateur hat, kann es mit Speicherklar Pro prüfen lassen.</p>
+      </div>
+      <div class="sk-cta">
+        <a class="btn-lime press" href={SPEICHERKLAR_URL}>Zu speicherklar.de <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projekte">
     <div class="sec-head">
-      <div><div class="mono kicker">Laborbuch</div><h2 class="sec-h">Neueste Protokolle</h2></div>
-      <a class="link-all" href="/artikel">Alle {total} Artikel →</a>
+      <div><div class="mono kicker">Laborbuch</div><h2 class="sec-h">Projekte</h2></div>
+      <p class="sec-sub">Jedes Projekt mit Bauanleitung: was es kann, wie es technisch zusammenhängt und wo die Grenzen sind.</p>
     </div>
     <div class="sec-body">
       {featured && (
-        <ArticleCard featured no={total} slug={featured.id} title={featured.data.title} description={featured.data.description} category={featured.data.category} date={featured.data.date} />
+        <ArticleCard featured no={total} slug={featured.id} title={featured.data.title} kurz={featured.data.kurz} description={featured.data.description} category={featured.data.category} date={featured.data.date} stack={featured.data.stack} />
       )}
       <div class="grid grid-2">
         {rest.map((p, i) => (
-          <ArticleCard no={total - 1 - i} slug={p.id} title={p.data.title} description={p.data.description} category={p.data.category} date={p.data.date} />
+          <ArticleCard no={total - 1 - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} />
         ))}
       </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head">
-      <div><div class="mono kicker">Versuchsreihen</div><h2 class="sec-h">Kategorien</h2></div>
-    </div>
-    <div class="cat-grid sec-body">
-      {cats.map((c) => (
-        <a class="cat" href={c.url}>
-          <span class="cat-name">{c.name}</span>
-          <span class="cat-intro">{c.intro}</span>
-          <span class="mono cat-count">{c.count} Artikel</span>
-        </a>
-      ))}
-    </div>
+    <aside class="next-box">
+      <div>
+        <span class="eyebrow">Wer hier baut</span>
+        <p class="next-title">Manuel, Vollzeitjob, Familie, Marathon im April, IRONMAN 70.3 im August. Und zu viele Ideen für Claude.</p>
+      </div>
+      <div class="next-actions">
+        <a class="btn-lime press" href="/ueber">Über mich <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-ghost press" href={INSTAGRAM_URL} target="_blank" rel="noopener me">@{INSTAGRAM}</a>
+      </div>
+    </aside>
   </section>
-
-  <section class="sec">
-    <div class="sec-head">
-      <div><div class="mono kicker">Inventar</div><h2 class="sec-h">Im Einsatz, nicht im Regal</h2></div>
-      <p class="sec-sub">Ausrüstung, die ich selbst nutze – jeweils mit Erfahrungsbericht statt Hochglanzfoto.</p>
-    </div>
-    <div class="gear sec-body">
-      {GEAR.map((g) => (
-        <a class="g" href={`/artikel/${g.slug}`}>
-          <span class="mono g-role">{g.role}</span>
-          <span class="g-name">{g.name}</span>
-          <span class="g-link">Erfahrungsbericht <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <InstaBox />
 </Base>

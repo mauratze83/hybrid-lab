@@ -1,22 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import { INSTAGRAM, INSTAGRAM_URL, SPEICHERKLAR_URL } from '../../site.config.mjs';
 ---
-<Base title="Über Hybrid Lab" description="Wer hinter Hybrid Lab steckt – und warum hier nichts weichgezeichnet wird.">
+<Base title="Über mich" description="Wer hinter Hybrid Lab steckt: Manuel, Vollzeitjob, Familie, Ausdauersport – und kleine Projekte, die er sich mit Claude baut.">
   <div class="page prose">
-    <div class="eyebrow">Über</div>
-    <h1>Ein Labor, kein Hochglanzmagazin</h1>
-    <!-- TODO(Manuel): Text prüfen/anpassen – wie viel Persönliches soll öffentlich sein? -->
-    <p>Ich trainiere neben einem Vollzeitjob für mehr als eine Sportart. 2026 bin ich den Rhein City Run Halbmarathon in 1:42 gelaufen, im April 2027 steht der Düsseldorf Marathon an, Ende August 2027 der IRONMAN 70.3 in Duisburg.</p>
+    <div class="eyebrow">Über mich</div>
+    <h1>Moin, ich bin Manuel.</h1>
+    <p>Ich habe einen Vollzeitjob, eine Familie und für meine Freizeit eindeutig zu viele Ideen. Hybrid Lab ist der Ort, an dem ich sie aufschreibe: kleine Projekte, die ich mir mit der KI Claude baue, weil ich ein Problem aus meinem Alltag lösen will.</p>
+    <p>Manches davon dreht sich um Training. 2026 bin ich den Rhein City Run Halbmarathon in 1:42 gelaufen, im April 2027 steht der Düsseldorf Marathon an (Ziel 3:30), Ende August 2027 der IRONMAN 70.3 in Duisburg. Dafür habe ich mir einen eigenen Lauf-Coach und ein Trainings-Dashboard gebaut.</p>
     <figure class="poster">
       <img src="/ueber-road-to-70-3.webp" width="900" height="1352" loading="lazy" decoding="async"
         alt="Plakat „Road to IRONMAN 70.3“ mit Manuel im Gym: 1,9 km Schwimmen, 90 km Rad, 21,1 km Laufen, Race Day 29.08.2027 in Duisburg" />
       <figcaption>Das Poster sagt „No Excuses“. Das Labor protokolliert trotzdem jede einzelne.</figcaption>
     </figure>
-    <p>Hybrid Lab ist das Protokoll dieses Experiments: Trainingspläne, die neben Job und Familie funktionieren, ehrliche Eindrücke zu Ausrüstung und die Fehler, die ich unterwegs mache – damit du sie nicht machen musst.</p>
-    <p>Wenn du Fitness-Instagram kennst, kennst du die Hochglanz-Version: Sonnenaufgang, Sixpack, alles mühelos. Hier gibt es die andere Seite – mit Augenzwinkern, Zahlen und ohne Filter.</p>
-    <p>Und wenn ich gerade nicht trainiere, baue ich an <a href="https://speicherklar.de">Speicherklar</a>: einem Rechner, der dir ehrlich sagt, ob sich ein Batteriespeicher für deine PV-Anlage lohnt. Gleiches Prinzip, anderes Labor.</p>
-    <h2>Transparenz</h2>
-    <p>Einige Links auf dieser Seite sind Affiliate-Links. Kaufst du darüber, erhalte ich eine kleine Provision, ohne dass sich der Preis für dich ändert. Empfehlungen schreibe ich trotzdem so, wie ich sie selbst einem Trainingspartner geben würde.</p>
+    <p>Anderes dreht sich ums Haus: PV-Anlage, Speicher, Wärmepumpe, E-Auto. Dafür habe ich mir ein Energie-Dashboard gebaut. Und mit <a href={SPEICHERKLAR_URL}>Speicherklar</a> einen Rechner, der dir ehrlich sagt, ob sich ein Batteriespeicher für deine PV-Anlage lohnt.</p>
+    <h2>Warum „ungefiltert“?</h2>
+    <p>Wenn man im Netz über KI-Projekte liest, klingt alles nach „in fünf Minuten zur fertigen App“. Bei mir gibt es auch die Stolperfallen, etwa eine Uhr, die ihre Workouts erst findet, wenn irgendwo ein unscheinbares Häkchen gesetzt ist. Genau das steht in den Artikeln mit drin, damit du beim Nachbauen nicht über dieselben Steine stolperst.</p>
+    <h2>Keine Werbung</h2>
+    <p>Hybrid Lab selbst verdient kein Geld: keine Affiliate-Links, keine Kooperationen, keine Cookies, kein Tracking. Wenn ich ein Werkzeug oder einen Dienst nenne, dann weil ich ihn selbst nutze.</p>
+    <h2>Kontakt</h2>
+    <p>Du hast etwas nachgebaut oder eine Frage? Schreib mir an <a href="mailto:kontakt@hybrid-lab.org">kontakt@hybrid-lab.org</a> oder privat auf Instagram: <a href={INSTAGRAM_URL} target="_blank" rel="noopener me">@{INSTAGRAM}</a>.</p>
   </div>
 </Base>
 

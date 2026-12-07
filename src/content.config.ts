@@ -8,11 +8,14 @@ const artikel = defineCollection({
     description: z.string().max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    category: z.enum(['Laufen', 'Rad', 'Schwimmen', 'Triathlon', 'Ausrüstung', 'Hybrid-Training', 'Ernährung']),
+    // Themenfeld des Projekts (neue Werte auch in src/lib/categories.ts ergänzen)
+    category: z.enum(['Training', 'Energie', 'Alltag']),
+    // Kurzname des Projekts für Startseite und Karten, z. B. „Düsseldorf 3:30“
+    kurz: z.string(),
+    // Womit das Projekt läuft, z. B. [Claude, intervals.icu]
+    stack: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    // true = Artikel enthält Affiliate-Links → Hinweis wird automatisch angezeigt
-    affiliate: z.boolean().default(false),
   }),
 });
 

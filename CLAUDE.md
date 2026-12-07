@@ -11,36 +11,32 @@ Hybrid Lab ist die ehrliche Gegenseite zu Hochglanz-Fitness-Instagram, wo alles 
 - Fakten bleiben ernst: Zahlen, Produktdaten, Sicherheit, Gesundheit, Supplements (HCVO-Regeln unten) und Werbekennzeichnung nicht ins Lächerliche ziehen.
 - Augenzwinkern, kein Zynismus: Jeder Artikel muss am Ende trotzdem echt weiterhelfen. Etwa ein bis drei Pointen pro Artikel reichen.
 
-## Neuen Artikel anlegen
-- Datei `src/content/artikel/<slug>.md` (Slug = URL, kleingeschrieben, Bindestriche, keine Umlaute).
-- Frontmatter (Schema in `src/content.config.ts`): `title`, `description` (≤170 Zeichen, SEO), `date`, `category`
-  (Laufen | Rad | Schwimmen | Triathlon | Ausrüstung | Hybrid-Training | Ernährung), `tags`, optional `affiliate: true`, `draft: true`.
-- Struktur: kurzer Einstieg, H2-Abschnitte, Fazit. Keine Produkterfahrungen erfinden – nur behaupten, was der Betreiber selbst getestet hat.
+## Ausrichtung (seit Dezember 2026)
+Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit Claude baut (Training, Haus, Energie). Kein Affiliate, keine Werbung, kein eigener Instagram-Account mehr; verlinkt wird nur sein privates Instagram (@mauratze, in `site.config.mjs`). Die Startseite verweist auf Speicherklar (speicherklar.de). Perspektivisch kann Hybrid Lab Dachmarke für Speicherklar und weitere Projekte werden.
 
-## Amazon-Links
-- `[Name*](amazon:ASIN)` oder `[Name*](amazon-suche:suchbegriff)`; Affiliate-Links immer mit * markieren und `affiliate: true` setzen.
-- In Markdown-Links Leerzeichen im Suchbegriff als `%20` schreiben (`[Lauftights*](amazon-suche:Lauftights%20Herren)`), sonst wird kein Link erzeugt. Im HTML-`href` der Produktbox sind Leerzeichen erlaubt. Nach dem Build prüfen, dass jeder `*`-Link in `dist/` ein `href="https://www.amazon.de…tag=…"` hat.
-- Partner-ID zentral in `site.config.mjs` (`AMAZON_TAG`); `plugins/rehype-affiliate.mjs` hängt sie an und setzt rel="sponsored nofollow".
-- Produktbox als HTML: `<div class="product"><div class="p-label">…</div><h4>…</h4><ul>…</ul><a class="btn" href="amazon:ASIN">Ansehen* <small>Amazon</small></a></div>`.
-- Keine Preise oder Amazon-Bilder fest einbauen (Partnerprogramm-Richtlinien).
+## Neues Projekt-Artikel anlegen
+- Datei `src/content/artikel/<slug>.md` (Slug = URL, kleingeschrieben, Bindestriche, keine Umlaute).
+- Frontmatter (Schema in `src/content.config.ts`): `title`, `description` (≤170 Zeichen, SEO), `date`, `category` (Training | Energie | Alltag),
+  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [Claude, intervals.icu]), `tags`, optional `draft: true`.
+- Struktur: kurzer Einstieg im Ton, „Was es kann“, „Wie das zusammenhängt“, Anleitung zum Nachbauen (gern mit Prompt), „Grenzen“, Fazit.
+- Nichts erfinden: nur Funktionen, Erlebnisse und Zahlen, die Manuel selbst genannt hat. Keine Gesundheitsdaten-Werte veröffentlichen, Wohnort höchstens „Niederrhein“.
+- Keine Affiliate-Links, keine Cookies, keine Tracker, keine externen Skripte.
 
 ## Prüfen & veröffentlichen
 `npm run build` muss fehlerfrei durchlaufen; Push auf `main` deployt automatisch.
 
-## Gesundheit & Supplements
-- Nur von der EU zugelassene Health Claims verwenden (HCVO); keine Heil-, Leistungs- oder Wirkversprechen darüber hinaus.
-- Bei Nahrungsergänzungsmitteln immer Hinweis auf BfR-Höchstmengen und ärztliche Abklärung; keine persönlichen Dosierungsempfehlungen.
+## Gesundheit
+- Keine Heil- oder Leistungsversprechen; bei Training/Gesundheit Hinweis, dass nichts ärztliche Beratung ersetzt.
 
 ## Icons & Vorschaubilder
 - Vorschaubilder für Link-Vorschauen entstehen automatisch beim Build (`src/lib/og.ts`, `/og/<slug>.png`) – nichts manuell zu tun.
 - Logo-Set (Profilbild, Logos, Bildmarke) liegt in `public/brand/`, erzeugt mit `node scripts/brand.mjs`.
 - Favicons/App-Icons: nach Logo-Änderung `node scripts/icons.mjs` ausführen und die Dateien in `public/` committen.
 
-## Kategorien & Navigation
-- Kategorien (Reihenfolge, Intro-Text) zentral in `src/lib/categories.ts`; neue Kategorie dort UND im Schema in `src/content.config.ts` ergänzen.
-- Kategorieseiten `/kategorie/<slug>` und Header-Navigation entstehen automatisch – nur für Kategorien mit mindestens einem Artikel.
-- Startseite zeigt die 5 neuesten Artikel (der neueste groß).
-- Zeitstrahl „Road to 70.3“ (Rennen, Status, „Jetzt“-Marker) und die Liste „Im Einsatz, nicht im Regal“ werden in `src/lib/road.ts` gepflegt; nur Ausrüstung eintragen, zu der es einen Erfahrungsbericht gibt.
+## Seitenstruktur
+- Startseite: Hero mit „Im Labor“-Liste aller Projekte, Speicherklar-Block, Projektkarten (neuestes groß), Über-mich-Teaser.
+- `/artikel` = alle Projekte, `/artikel/<slug>` = Projekt-Artikel, `/ueber` = Über mich. Navigation: Projekte, Über mich.
+- Themenfelder zentral in `src/lib/categories.ts` und im Schema; es gibt keine Kategorieseiten mehr.
 
 ## Animationen
 - Nur `transform`/`opacity` animieren, UI-Bewegungen unter 300 ms, Kurven `--ease-out`/`--ease-in-out` aus `global.css`.
