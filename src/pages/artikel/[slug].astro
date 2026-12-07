@@ -37,15 +37,28 @@ const jsonLd = {
       <p class="stack-line"><span class="mono">Läuft mit</span> {post.data.stack.join(' · ')}</p>
     )}
     {post.data.bilder.length > 0 && (
-      <section class="gallery" aria-label="Bilder aus dem Projekt">
-        {post.data.bilder.map((b, i) => (
-          <figure class:list={['g-item', { 'g-wide': i === 0 }]}>
-            <a href={b.src} target="_blank" rel="noopener" class="g-link" aria-label={`Bild in voller Größe: ${b.caption ?? b.alt}`}>
-              <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-            </a>
-            {b.caption && <figcaption>{b.caption}</figcaption>}
-          </figure>
-        ))}
+      <section class="carousel" aria-roledescription="Karussell" aria-label="Bilder aus dem Projekt" data-carousel>
+        <div class="c-track" tabindex="0">
+          {post.data.bilder.map((b, i) => (
+            <figure class="c-slide" aria-roledescription="Bild" aria-label={`${i + 1} von ${post.data.bilder.length}`}>
+              <a href={b.src} target="_blank" rel="noopener" class="c-link" aria-label={`Bild in voller Größe: ${b.caption ?? b.alt}`}>
+                <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </a>
+              {b.caption && <figcaption><span class="mono c-count">{i + 1}/{post.data.bilder.length}</span> {b.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+        {post.data.bilder.length > 1 && (
+          <div class="c-nav">
+            <button type="button" class="c-btn" data-dir="-1" aria-label="Vorheriges Bild">←</button>
+            <div class="c-dots">
+              {post.data.bilder.map((_, i) => (
+                <button type="button" class="c-dot" data-i={i} aria-label={`Bild ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>
+              ))}
+            </div>
+            <button type="button" class="c-btn" data-dir="1" aria-label="Nächstes Bild">→</button>
+          </div>
+        )}
       </section>
     )}
     <div class="prose"><Content /></div>
@@ -58,4 +71,37 @@ const jsonLd = {
     </aside>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+      const track = root.querySelector('.c-track');
+      const slides = [...root.querySelectorAll('.c-slide')];
+      const dots = [...root.querySelectorAll('.c-dot')];
+      const prev = root.querySelector('[data-dir="-1"]');
+      const next = root.querySelector('[data-dir="1"]');
+      if (!track || slides.length < 2) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let cur = 0;
+      const go = (i) => {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+      };
+      const mark = (i) => {
+        cur = i;
+        dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+        if (prev) prev.disabled = i === 0;
+        if (next) next.disabled = i === slides.length - 1;
+      };
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) mark(slides.indexOf(e.target)); });
+      }, { root: track, threshold: [0.6] });
+      slides.forEach((s) => io.observe(s));
+      root.querySelectorAll('.c-btn').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.dir))));
+      dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.i))));
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+      mark(0);
+    });
+  </script>
 </Base>
