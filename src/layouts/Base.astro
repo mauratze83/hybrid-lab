@@ -11,9 +11,9 @@ interface Props {
 }
 
 const SITE = 'Hybrid Lab';
-const { title, description = 'Hybrid Lab: meine kleinen Projekte mit Claude – Marathon-Coach, Trainings- und Energie-Dashboard. Wie sie funktionieren und wie du sie nachbaust.', type = 'website', image = '/og/default.png' } = Astro.props;
+const { title, description = 'Hybrid Lab: meine kleinen Projekte mit KI – Marathon-Coach, Trainings- und Energie-Dashboard. Wie sie funktionieren und wie du sie nachbaust.', type = 'website', image = '/og/default.png' } = Astro.props;
 const ogUrl = new URL(image, Astro.site);
-const fullTitle = title ? `${title} · ${SITE}` : `${SITE} – Kleine Projekte mit Claude, ungefiltert`;
+const fullTitle = title ? `${title} · ${SITE}` : `${SITE} – Kleine Projekte mit KI, ungefiltert`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
@@ -73,7 +73,7 @@ const nav = [
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>© {new Date().getFullYear()} Hybrid Lab · Manuel Maurer. Kleine Projekte, mit Claude gebaut. Keine Cookies, kein Tracking, keine Werbung.</p>
+        <p>© {new Date().getFullYear()} Hybrid Lab · Manuel Maurer. Kleine Projekte, mit KI gebaut. Keine Cookies, kein Tracking, keine Werbung.</p>
         <div>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener me">Instagram</a>
           <a href={SPEICHERKLAR_URL}>Speicherklar</a>

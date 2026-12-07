@@ -12,12 +12,12 @@ Hybrid Lab ist die ehrliche Gegenseite zu Hochglanz-Fitness-Instagram, wo alles 
 - Augenzwinkern, kein Zynismus: Jeder Artikel muss am Ende trotzdem echt weiterhelfen. Etwa ein bis drei Pointen pro Artikel reichen.
 
 ## Ausrichtung (seit Dezember 2026)
-Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit Claude baut (Training, Haus, Energie). Kein Affiliate, keine Werbung, kein eigener Instagram-Account mehr; verlinkt wird nur sein privates Instagram (@mauratze, in `site.config.mjs`). Die Startseite verweist auf Speicherklar (speicherklar.de). Perspektivisch kann Hybrid Lab Dachmarke für Speicherklar und weitere Projekte werden.
+Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit KI baut (Training, Haus, Energie). Auf der Seite allgemein von „KI“ sprechen, nicht auf Claude festlegen; Claude höchstens beiläufig als genutztes Werkzeug nennen (z. B. „ich nutze Claude“). Kein Affiliate, keine Werbung, kein eigener Instagram-Account mehr; verlinkt wird nur sein privates Instagram (@mauratze, in `site.config.mjs`). Die Startseite verweist auf Speicherklar (speicherklar.de). Perspektivisch kann Hybrid Lab Dachmarke für Speicherklar und weitere Projekte werden.
 
 ## Neues Projekt-Artikel anlegen
 - Datei `src/content/artikel/<slug>.md` (Slug = URL, kleingeschrieben, Bindestriche, keine Umlaute).
 - Frontmatter (Schema in `src/content.config.ts`): `title`, `description` (≤170 Zeichen, SEO), `date`, `category` (Training | Energie | Alltag),
-  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [Claude, intervals.icu]), `tags`, optional `draft: true`.
+  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [KI, intervals.icu]), `tags`, optional `draft: true`.
 - Struktur: kurzer Einstieg im Ton, „Was es kann“, „Wie das zusammenhängt“, Anleitung zum Nachbauen (gern mit Prompt), „Grenzen“, Fazit.
 - Nichts erfinden: nur Funktionen, Erlebnisse und Zahlen, die Manuel selbst genannt hat. Keine Gesundheitsdaten-Werte veröffentlichen, Wohnort höchstens „Niederrhein“.
 - Keine Affiliate-Links, keine Cookies, keine Tracker, keine externen Skripte.

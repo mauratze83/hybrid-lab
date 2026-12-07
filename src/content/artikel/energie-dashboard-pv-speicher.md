@@ -1,16 +1,16 @@
 ---
 title: "Mein Energie-Dashboard: PV, Speicher und Verbrauch auf einer Seite"
-description: "Ein eigenes Dashboard für PV-Anlage und Batteriespeicher, gebaut mit Claude, läuft rund um die Uhr auf dem NAS. Was es zeigt, wie es läuft und wie du deins baust."
+description: "Ein eigenes Dashboard für PV-Anlage und Batteriespeicher, gebaut mit KI, läuft rund um die Uhr auf dem NAS. Was es zeigt, wie es läuft und wie du deins baust."
 date: 2026-12-07
 category: Energie
 kurz: "Energie-Dashboard"
-stack: [Claude, SENEC, Docker, Synology-NAS]
+stack: [KI, SENEC, Docker, Synology-NAS]
 tags: [Photovoltaik, Batteriespeicher, Dashboard, Docker, NAS, evcc]
 ---
 
 Auf Instagram sieht Energiewende so aus: Solardach im Abendlicht, glückliche Familie im Vordergrund. Bei mir sieht sie so aus: ein Docker-Container auf einem NAS, der stumpf Zahlen sammelt. Weniger Abendlicht, mehr Erkenntnis.
 
-Bei uns läuft fast alles über Strom und über einen einzigen Zähler: Wärmepumpe mit Fußbodenheizung, E-Auto, die Pool-Wärmepumpe im Sommer. Dazu kommt eine PV-Anlage mit SENEC-Batteriespeicher. Ich wollte wissen, wann was passiert. Also habe ich mir mit Claude ein eigenes Energie-Dashboard gebaut.
+Bei uns läuft fast alles über Strom und über einen einzigen Zähler: Wärmepumpe mit Fußbodenheizung, E-Auto, die Pool-Wärmepumpe im Sommer. Dazu kommt eine PV-Anlage mit SENEC-Batteriespeicher. Ich wollte wissen, wann was passiert. Also habe ich mir mit KI ein eigenes Energie-Dashboard gebaut.
 
 ## Was das Dashboard zeigt
 
@@ -37,11 +37,11 @@ Wie das im Alltag klappt, kommt in einem eigenen Protokoll, sobald es läuft.
 
 ## So baust du dir dein eigenes Energie-Dashboard
 
-Du brauchst ein Claude-Konto, Zugriff auf die Daten deiner Anlage und einen Ort, an dem das Dashboard dauerhaft laufen kann (NAS, Mini-PC oder Raspberry Pi).
+Du brauchst einen KI-Assistenten (ich nutze Claude), Zugriff auf die Daten deiner Anlage und einen Ort, an dem das Dashboard dauerhaft laufen kann (NAS, Mini-PC oder Raspberry Pi).
 
 ### Schritt 1: Datenquelle klären
 
-Die wichtigste Frage zuerst: **Wie kommst du an deine Daten?** Je nach Hersteller gibt es ein Online-Portal, eine offizielle Schnittstelle oder einen Zugriff im Heimnetz. Lass Claude für deinen Wechselrichter und Speicher recherchieren, welche Wege es gibt und welcher davon offiziell unterstützt wird.
+Die wichtigste Frage zuerst: **Wie kommst du an deine Daten?** Je nach Hersteller gibt es ein Online-Portal, eine offizielle Schnittstelle oder einen Zugriff im Heimnetz. Lass die KI für deinen Wechselrichter und Speicher recherchieren, welche Wege es gibt und welcher davon offiziell unterstützt wird.
 
 ### Schritt 2: Historie sichern
 
@@ -76,4 +76,4 @@ Mach das Dashboard nicht über eine Portfreigabe öffentlich erreichbar. Nutze s
 
 ## Fazit
 
-Ein eigenes Energie-Dashboard ist kein Hexenwerk mehr: Datenquelle klären, Historie sichern, Claude bauen lassen, auf dem NAS laufen lassen. Und wenn du noch vor der Entscheidung stehst, ob überhaupt ein Speicher ins Haus soll: Dafür habe ich [Speicherklar](https://speicherklar.de) gebaut, einen Rechner, der genau diese Frage beantwortet, bevor du kaufst.
+Ein eigenes Energie-Dashboard ist kein Hexenwerk mehr: Datenquelle klären, Historie sichern, von der KI bauen lassen, auf dem NAS laufen lassen. Und wenn du noch vor der Entscheidung stehst, ob überhaupt ein Speicher ins Haus soll: Dafür habe ich [Speicherklar](https://speicherklar.de) gebaut, einen Rechner, der genau diese Frage beantwortet, bevor du kaufst.

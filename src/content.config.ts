@@ -12,7 +12,7 @@ const artikel = defineCollection({
     category: z.enum(['Training', 'Energie', 'Alltag']),
     // Kurzname des Projekts für Startseite und Karten, z. B. „Düsseldorf 3:30“
     kurz: z.string(),
-    // Womit das Projekt läuft, z. B. [Claude, intervals.icu]
+    // Womit das Projekt läuft, z. B. [KI, intervals.icu]
     stack: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

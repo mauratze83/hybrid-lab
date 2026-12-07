@@ -6,11 +6,11 @@ import { getPosts } from '../../lib/categories';
 const posts = await getPosts();
 const total = posts.length;
 ---
-<Base title="Projekte" description="Alle Projekte von Hybrid Lab: Werkzeuge für Training, Haus und Energie, gebaut mit Claude – jeweils mit Anleitung zum Nachbauen.">
+<Base title="Projekte" description="Alle Projekte von Hybrid Lab: Werkzeuge für Training, Haus und Energie, gebaut mit KI – jeweils mit Anleitung zum Nachbauen.">
   <section class="hero hero-sm">
     <div class="eyebrow">Laborbuch</div>
     <h1>Alle Projekte</h1>
-    <p>Alles, was ich mir bisher mit Claude gebaut habe. Inklusive der Stellen, an denen es nicht auf Anhieb geklappt hat.</p>
+    <p>Alles, was ich mir bisher mit KI gebaut habe. Inklusive der Stellen, an denen es nicht auf Anhieb geklappt hat.</p>
   </section>
   <div class="grid grid-2">
     {posts.map((p, i) => (

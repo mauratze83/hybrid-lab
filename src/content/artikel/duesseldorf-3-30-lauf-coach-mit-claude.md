@@ -4,11 +4,11 @@ description: "Kein Coach mit motivierenden Sprachnachrichten, sondern eine App, 
 date: 2026-11-05
 category: Training
 kurz: "Düsseldorf 3:30"
-stack: [Claude, intervals.icu, Amazfit/Zepp]
-tags: [Marathon, Trainingsplan, KI, intervals.icu, Claude]
+stack: [KI, intervals.icu, Amazfit/Zepp]
+tags: [Marathon, Trainingsplan, KI, intervals.icu]
 ---
 
-Für den Düsseldorf Marathon im April 2027 habe ich mir keinen Trainingsplan als PDF heruntergeladen. Ich habe mir mit der KI Claude eine eigene Coach-App gebaut, ohne selbst zu programmieren. Sie heißt **„Düsseldorf 3:30“**, nach meinem Ziel: Marathon in 3:30 Stunden. Kein Coach, der mir motivierende Sprachnachrichten schickt, sondern eine Web-App, die mir freundlich, aber gnadenlos anzeigt, welche Einheit ich nicht gelaufen bin.
+Für den Düsseldorf Marathon im April 2027 habe ich mir keinen Trainingsplan als PDF heruntergeladen. Ich habe mir mit KI eine eigene Coach-App gebaut, ohne selbst zu programmieren. Sie heißt **„Düsseldorf 3:30“**, nach meinem Ziel: Marathon in 3:30 Stunden. Kein Coach, der mir motivierende Sprachnachrichten schickt, sondern eine Web-App, die mir freundlich, aber gnadenlos anzeigt, welche Einheit ich nicht gelaufen bin.
 
 In diesem Artikel zeige ich dir, was die App kann, wie sie technisch zusammenhängt und wie du dir deine eigene baust, für 5 km bis Marathon.
 
@@ -39,11 +39,11 @@ Strava oder eine manuelle Eingabe funktionieren als Ersatz, wenn kein intervals.
 
 ## Anleitung: So baust du dir deinen eigenen Coach
 
-Du brauchst ein Claude-Konto, etwa eine Stunde Zeit und die Antworten auf ein paar Fragen zu deinem Training. Programmieren musst du nicht.
+Du brauchst einen KI-Assistenten, der Web-Apps bauen kann (ich nutze Claude), etwa eine Stunde Zeit und die Antworten auf ein paar Fragen zu deinem Training. Programmieren musst du nicht.
 
 ### Schritt 1: Drei Entscheidungen treffen
 
-1. **Woher kommen deine Ist-Daten?** Am besten über intervals.icu. Alternativ über den Strava-Connector in Claude oder per manueller Eingabe, wenn du ohne Uhr läufst.
+1. **Woher kommen deine Ist-Daten?** Am besten über intervals.icu. Alternativ über eine Strava-Anbindung im KI-Assistenten oder per manueller Eingabe, wenn du ohne Uhr läufst.
 2. **Welche Uhr trägst du?** Davon hängt ab, ob Workouts automatisch auf die Uhr kommen und ob die Uhr Routen navigieren kann.
 3. **Wie viel willst du trainieren?** Läufe pro Woche, feste oder flexible Tage, Tag für den langen Lauf, Urlaub und Zwischenrennen.
 
@@ -68,15 +68,15 @@ Stand Oktober 2026, ohne Gewähr. Funktionen ändern sich mit Updates.
 | Polar | ja | nein, Workouts in Polar Flow anlegen |
 | Apple Watch | über Brücken-App | über Brücken-App |
 
-Läufst du nur mit einer Handy-App wie adidas Running? Dann kommen die Daten oft über einen Umweg zu intervals.icu, etwa über Strava, Apple Health oder Health Connect. Claude prüft das für deine App.
+Läufst du nur mit einer Handy-App wie adidas Running? Dann kommen die Daten oft über einen Umweg zu intervals.icu, etwa über Strava, Apple Health oder Health Connect. Die KI prüft das für deine App.
 
 ### Schritt 4: Den Master-Prompt nutzen
 
-Öffne einen neuen Chat in Claude und kopiere diesen Prompt hinein. Claude fragt dich dann der Reihe nach alles Nötige ab und baut die App:
+Öffne einen neuen Chat in deinem KI-Assistenten und kopiere diesen Prompt hinein. Die KI fragt dich dann der Reihe nach alles Nötige ab und baut die App:
 
 ```text
 Du bist mein Laufcoach und Web-Entwickler. Baue mir eine persönliche
-Trainingsplan-App als Claude-Artefakt (eine einzelne HTML-Seite).
+Trainingsplan-App als einzelne HTML-Seite.
 Geh in vier Phasen vor.
 
 PHASE 1 – INTERVIEW (max. 4 Fragen auf einmal)
@@ -95,7 +95,7 @@ Fasse alles in einer Tabelle zusammen und lass es mich bestätigen.
 
 PHASE 2 – PRÜFEN
 Recherchiere für mein Uhrenmodell: Empfang geplanter Workouts von
-intervals.icu, Routenformate, Navigation. Prüfe, welche Connectors
+intervals.icu, Routenformate, Navigation. Prüfe, welche Datenanbindungen
 verfügbar sind, und mache je einen lesenden Testaufruf.
 
 PHASE 3 – PLAN BERECHNEN
