@@ -8,7 +8,7 @@ Hybrid Lab ist die ehrliche Gegenseite zu Hochglanz-Fitness-Instagram, wo alles 
 - Selbstironie und trockener Witz, vor allem in Einstieg, Übergängen und Fazit. Bewährtes Muster: „Auf Instagram sieht das so aus: … Bei mir: …“.
 - Der Witz geht auf Kosten des Hochglanz-Genres oder auf eigene Kosten – nie auf Kosten von Anfängern, Langsamen, Körpern oder namentlich genannten Personen und Marken.
 - Selbstironie nur über echte Erlebnisse des Betreibers; nichts erfinden. Ohne echtes Erlebnis: allgemeine Beobachtung statt Ich-Anekdote.
-- Fakten bleiben ernst: Zahlen, Produktdaten, Sicherheit, Gesundheit, Supplements (HCVO-Regeln unten) und Werbekennzeichnung nicht ins Lächerliche ziehen.
+- Fakten bleiben ernst: Zahlen, technische Angaben, Sicherheit und Gesundheit nicht ins Lächerliche ziehen.
 - Augenzwinkern, kein Zynismus: Jeder Artikel muss am Ende trotzdem echt weiterhelfen. Etwa ein bis drei Pointen pro Artikel reichen.
 
 ## Ausrichtung (seit Dezember 2026)
@@ -31,7 +31,7 @@ Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit KI baut (Training,
 - Artikel untereinander verlinken, wo es passt; Linktext beschreibt das Ziel.
 - Gelöschte oder umbenannte Seiten nie einfach 404 laufen lassen: in `astro.config.mjs` unter `redirects` auf die passendste Seite umleiten.
 - Strukturierte Daten: Startseite `WebSite` + `Person`, Artikel `BlogPosting` + `BreadcrumbList` (in `src/pages/artikel/[slug].astro`), über die `jsonLd`-Prop von `Base.astro`.
-- Google Search Console: Bestätigungsdatei `public/google0311dde226bca7e6.html` nie löschen.
+- Google Search Console: Bestätigungsdatei `public/google0311dde226bca7e6.html` nie löschen. Bing Webmaster Tools: Meta-Tag `msvalidate.01` in `Base.astro` nie entfernen.
 
 ## Prüfen & veröffentlichen
 `npm run build` muss fehlerfrei durchlaufen; Push auf `main` deployt automatisch.
