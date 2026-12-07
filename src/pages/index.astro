@@ -67,11 +67,11 @@ const fields = new Set(posts.map((p) => p.data.category)).size;
     </div>
     <div class="sec-body">
       {featured && (
-        <ArticleCard featured no={total} slug={featured.id} title={featured.data.title} kurz={featured.data.kurz} description={featured.data.description} category={featured.data.category} date={featured.data.date} stack={featured.data.stack} />
+        <ArticleCard featured no={total} slug={featured.id} title={featured.data.title} kurz={featured.data.kurz} description={featured.data.description} category={featured.data.category} date={featured.data.date} stack={featured.data.stack} bild={featured.data.bilder[0]} />
       )}
       <div class="grid grid-2">
         {rest.map((p, i) => (
-          <ArticleCard no={total - 1 - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} />
+          <ArticleCard no={total - 1 - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} bild={p.data.bilder[0]} />
         ))}
       </div>
     </div>

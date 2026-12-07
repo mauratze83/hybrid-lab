@@ -5,6 +5,9 @@ date: 2026-12-06
 category: Training
 kurz: "Training OS"
 stack: [KI, Strava, intervals.icu]
+bilder:
+  - { src: /projekte/training-os/uebersicht.webp, w: 1389, h: 824, alt: "Training OS, Übersicht: Begrüßung mit Einordnung der Erholung, Jahreskilometer als 3D-Balken, Form heute und Countdown zum Düsseldorf Marathon", caption: "Übersicht: Erholung, Jahreskilometer, Form und Countdown zum Marathon" }
+  - { src: /projekte/training-os/plan-und-coach.webp, w: 1389, h: 824, alt: "Training OS, Plan und Coach: die Woche aus dem Coach mit Soll und Ist je Tag, daneben Fragen an die KI wie „Schaffe ich 3:30 in Düsseldorf?“", caption: "Plan und Coach: Woche aus „Düsseldorf 3:30“ mit Soll/Ist und vorbereiteten Fragen" }
 tags: [Dashboard, Strava, intervals.icu, KI, Automatisierung]
 ---
 

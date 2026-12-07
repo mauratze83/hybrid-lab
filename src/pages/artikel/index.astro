@@ -14,7 +14,7 @@ const total = posts.length;
   </section>
   <div class="grid grid-2">
     {posts.map((p, i) => (
-      <ArticleCard no={total - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} />
+      <ArticleCard no={total - i} slug={p.id} title={p.data.title} kurz={p.data.kurz} description={p.data.description} category={p.data.category} date={p.data.date} stack={p.data.stack} bild={p.data.bilder[0]} />
     ))}
   </div>
 </Base>

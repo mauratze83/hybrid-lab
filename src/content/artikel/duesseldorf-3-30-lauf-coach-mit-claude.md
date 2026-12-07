@@ -5,6 +5,10 @@ date: 2026-11-05
 category: Training
 kurz: "Düsseldorf 3:30"
 stack: [KI, intervals.icu, Amazfit/Zepp]
+bilder:
+  - { src: /projekte/duesseldorf-3-30/woche.webp, w: 1389, h: 824, alt: "Düsseldorf 3:30, Ansicht Woche: Trainingswoche 6 von 24 mit Soll/Ist, Zieltempo, Strava-Status und den drei geplanten Läufen", caption: "Woche: Einheiten mit Ablauf, Pace- und Pulsbereichen" }
+  - { src: /projekte/duesseldorf-3-30/gesamtplan.webp, w: 1389, h: 824, alt: "Düsseldorf 3:30, Gesamtplan: Wochenkilometer Soll und Ist aus Strava über 24 Wochen, farbig nach Phase", caption: "Gesamtplan: Soll/Ist-Kilometer über alle 24 Wochen" }
+  - { src: /projekte/duesseldorf-3-30/paces.webp, w: 1389, h: 824, alt: "Düsseldorf 3:30, Paces und Zonen: Referenzwerte wie Halbmarathonzeit und Puls, daneben die Marathonprognose", caption: "Paces & Zonen: Referenzzeit eintragen, Prognose rechnet neu" }
 tags: [Marathon, Trainingsplan, KI, intervals.icu]
 ---
 

@@ -217,6 +217,21 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.
 .meta { font-size: .82rem; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .tag { background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 1px 8px; border-radius: 5px; font-size: .75rem; text-decoration: none; }
 
+.card-img { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 6px; aspect-ratio: 16 / 9; background: var(--feat-bg); }
+.card-featured .card-img { border-color: var(--feat-line); max-width: 560px; }
+.card-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* Bildergalerie im Artikel */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px calc(-1 * min(120px, (100vw - var(--prose)) / 4)) 36px; }
+.g-item { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.g-wide { grid-column: 1 / -1; }
+.g-link { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--feat-bg); transition: border-color 150ms ease, transform 160ms var(--ease-out); }
+.g-link:active { transform: scale(0.99); }
+.g-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.g-link img { display: block; width: 100%; height: auto; }
+.g-item figcaption { font-size: .85rem; color: var(--ink-2); line-height: 1.4; }
+@media (max-width: 640px) { .gallery { grid-template-columns: minmax(0, 1fr); margin-left: 0; margin-right: 0; } }
+
 /* Article */
 .article { max-width: var(--prose); margin: 0 auto; padding: 56px 0 0; }
 .article h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 14px 0 12px; }
@@ -241,7 +256,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.
   .lab-list a:hover { background: #10141a; }
   .lab-list a:hover .arrow { transform: translateX(3px); }
   .btn-ghost:hover { border-color: var(--feat-ink); }
-  .card:hover { border-color: var(--ink); }
+  .card:hover, .g-link:hover { border-color: var(--ink); }
   .card-featured:hover { border-color: var(--accent); }
   .btn-lime:hover .arrow, .card:hover .arrow { transform: translateX(3px); }
 }
@@ -251,7 +266,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.
   .in { animation-name: fade; animation-delay: 0ms; }
   .ekg { animation: none; }
   .arrow { transition: none; }
-  .press:active, .card:active, .lab-list a:active, .pill:active { transform: none; }
+  .press:active, .card:active, .lab-list a:active, .pill:active, .g-link:active { transform: none; }
 }
 
 @media (max-width: 860px) {

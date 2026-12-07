@@ -15,6 +15,8 @@ const artikel = defineCollection({
     // Womit das Projekt läuft, z. B. [KI, intervals.icu]
     stack: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
+    // Bildergalerie (Screenshots), Dateien unter public/projekte/<projekt>/
+    bilder: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional(), w: z.number(), h: z.number() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

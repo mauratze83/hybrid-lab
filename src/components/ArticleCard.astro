@@ -7,16 +7,18 @@ interface Props {
   category: string;
   date: Date;
   stack?: string[];
+  bild?: { src: string; alt: string; w: number; h: number };
   featured?: boolean;
   no?: number; // Protokollnummer (fortlaufend, ältestes Projekt = 1)
 }
-const { slug, title, kurz, description, category, date, stack = [], featured = false, no } = Astro.props;
+const { slug, title, kurz, description, category, date, stack = [], bild, featured = false, no } = Astro.props;
 const fmt = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
 const nr = no !== undefined ? String(no).padStart(2, '0') : undefined;
 ---
 <article class:list={['card', { 'card-featured': featured, 'card-numbered': featured && nr }]}>
   {featured && nr && <div class="feat-no" aria-hidden="true">{nr}</div>}
   <div class="card-body">
+    {bild && <div class="card-img"><img src={bild.src} alt="" width={bild.w} height={bild.h} loading="lazy" decoding="async" /></div>}
     <div class="meta">
       <span class="tag">{category}</span>
       {nr && <span class="mono card-no">Projekt {nr}</span>}

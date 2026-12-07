@@ -17,7 +17,8 @@ Hybrid Lab ist Manuels Labor für kleine Projekte, die er mit KI baut (Training,
 ## Neues Projekt-Artikel anlegen
 - Datei `src/content/artikel/<slug>.md` (Slug = URL, kleingeschrieben, Bindestriche, keine Umlaute).
 - Frontmatter (Schema in `src/content.config.ts`): `title`, `description` (≤170 Zeichen, SEO), `date`, `category` (Training | Energie | Alltag),
-  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [KI, intervals.icu]), `tags`, optional `draft: true`.
+  `kurz` (Kurzname des Projekts, erscheint auf Startseite und Karten), `stack` (z. B. [KI, intervals.icu]), `tags`, optional `bilder` und `draft: true`.
+- Bildergalerie: Screenshots als WebP (max. 1600 px breit) unter `public/projekte/<projekt>/`, im Frontmatter `bilder: [{ src, w, h, alt, caption }]`. Das erste Bild ist groß in der Galerie und Vorschaubild der Karte. Persönliche Daten in Screenshots sind für Manuel ok.
 - Struktur: kurzer Einstieg im Ton, „Was es kann“, „Wie das zusammenhängt“, Anleitung zum Nachbauen (gern mit Prompt), „Grenzen“, Fazit.
 - Nichts erfinden: nur Funktionen, Erlebnisse und Zahlen, die Manuel selbst genannt hat. Keine Gesundheitsdaten-Werte veröffentlichen, Wohnort höchstens „Niederrhein“.
 - Keine Affiliate-Links, keine Cookies, keine Tracker, keine externen Skripte.

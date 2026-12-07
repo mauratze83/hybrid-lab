@@ -5,6 +5,11 @@ date: 2026-12-07
 category: Energie
 kurz: "Energie-Dashboard"
 stack: [KI, SENEC, Docker, Synology-NAS]
+bilder:
+  - { src: /projekte/energie-dashboard/tagesverlauf.webp, w: 1600, h: 717, alt: "Energie-Dashboard, Tagesverlauf: Solarerzeugung und Hausverbrauch über einen Oktobertag, abends hoher Verbrauch", caption: "Tagesverlauf (25.10.2026): Solar gegen Hausverbrauch" }
+  - { src: /projekte/energie-dashboard/30tage.webp, w: 1336, h: 704, alt: "Energie-Dashboard: erzeugte und verbrauchte Kilowattstunden der letzten 30 Tage als Balken", caption: "Letzte 30 Tage: Erzeugung und Verbrauch" }
+  - { src: /projekte/energie-dashboard/heatmap.webp, w: 958, h: 704, alt: "Energie-Dashboard: Heatmap des Hausverbrauchs nach Wochentag und Stunde", caption: "Wann wird Strom verbraucht? Heatmap nach Wochentag und Uhrzeit" }
+  - { src: /projekte/energie-dashboard/monate.webp, w: 1600, h: 796, alt: "Energie-Dashboard: alle Monate seit 2021 als Balken und Jahrestabelle mit Erzeugung, Verbrauch, Netzbezug, Autarkie und Ersparnis", caption: "Alle Monate seit Ende 2021, mit Jahresbilanz" }
 tags: [Photovoltaik, Batteriespeicher, Dashboard, Docker, NAS, evcc]
 ---
 

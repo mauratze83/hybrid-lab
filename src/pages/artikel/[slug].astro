@@ -36,6 +36,18 @@ const jsonLd = {
     {post.data.stack.length > 0 && (
       <p class="stack-line"><span class="mono">Läuft mit</span> {post.data.stack.join(' · ')}</p>
     )}
+    {post.data.bilder.length > 0 && (
+      <section class="gallery" aria-label="Bilder aus dem Projekt">
+        {post.data.bilder.map((b, i) => (
+          <figure class:list={['g-item', { 'g-wide': i === 0 }]}>
+            <a href={b.src} target="_blank" rel="noopener" class="g-link" aria-label={`Bild in voller Größe: ${b.caption ?? b.alt}`}>
+              <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            {b.caption && <figcaption>{b.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
     <div class="prose"><Content /></div>
     <aside class="next-box">
       <div>
